@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Share",
+  "version": "1.0",
+  "description": "Share your bookmark folders with friends easily.",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*.supabase.co/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

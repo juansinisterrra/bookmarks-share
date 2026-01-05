@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Share</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <img src="icons/icon48.png" alt="Logo" class="logo">
+      <h1>Bookmark Share</h1>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="share">Share</button>
+      <button class="tab-btn" data-tab="import">Import</button>
+      <button class="tab-btn" data-tab="export">Export</button>
+    </div>
+
+    <main id="share-tab" class="tab-content active">
+      <div class="field-group">
+        <label for="folder-select">Select Folder</label>
+        <select id="folder-select">
+          <option value="" disabled selected>Loading folders...</option>
+        </select>
+      </div>
+      <button id="share-btn" class="primary-btn">Share Folder</button>
+      <div id="share-result" class="result-area hidden">
+        <p>Folder shared! Share ID:</p>
+        <div class="copy-box">
+          <span id="share-id-display"></span>
+          <button id="copy-btn">Copy</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="import-tab" class="tab-content">
+      <div class="field-group">
+        <label for="share-id-input">Enter Share ID</label>
+        <input type="text" id="share-id-input" placeholder="e.g. 1a2b3c4d">
+      </div>
+      <button id="import-btn" class="primary-btn">Import Folder</button>
+      <div id="import-status" class="status-msg"></div>
+    </main>
+
+    <main id="export-tab" class="tab-content">
+      <div class="field-group">
+        <label for="gemini-key">Gemini API Key</label>
+        <input type="password" id="gemini-key" placeholder="Enter API Key">
+        <p class="helper-text">Key is saved locally.</p>
+      </div>
+      <div class="field-group">
+        <label for="export-folder-select">Select Folder to Analyze</label>
+        <select id="export-folder-select">
+          <option value="" disabled selected>Loading folders...</option>
+        </select>
+      </div>
+      <button id="export-btn" class="primary-btn">Analyze & Export</button>
+
+      <div id="export-loading" class="hidden">
+        <div class="spinner"></div>
+        <p>Analyzing with Gemini...</p>
+      </div>
+
+      <div id="export-output" class="markdown-output hidden"></div>
+
+      <button id="copy-whatsapp-btn" class="secondary-btn hidden">
+        📋 Copy for WhatsApp
+      </button>
+    </main>
+
+    <footer>
+      <p>Powered by Supabase</p>
+    </footer>
+  </div>
+  <script src="supabase-js.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
